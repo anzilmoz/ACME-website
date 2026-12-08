@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>CookieYes and Vercel Web Analytics timing test</title>
+  <script type="module" src="/cky-race/main.js"></script>
+</head>
+<body>
+  <h1>CookieYes and Vercel Web Analytics timing test</h1>
+  <button onclick="__accept()">Accept</button>
+  <button onclick="__reject()">Reject</button>
+  <pre id="log"></pre>
+  <script>setInterval(() => { document.getElementById("log").textContent = (window.__log || []).join("\n"); }, 300);</script>
+</body>
+</html>
