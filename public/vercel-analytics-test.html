@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Vercel Web Analytics consent test</title>
+  <script>
+    // Consent starts off. The check runs for every event, so switching it takes effect at once.
+    let consent = false;
+    const log = [];
+    function gate(event) {
+      log.push((consent ? "SENT    " : "DROPPED ") + event.type + " " + event.url);
+      render();
+      return consent ? event : null;
+    }
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va("beforeSend", gate);
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <h1>Vercel Web Analytics consent test</h1>
+  <p>
+    Consent: <strong id="state">off</strong>
+    <button onclick="consent = !consent; render()">Switch consent</button>
+  </p>
+  <p>
+    <button onclick="go(1)">Go to page 1</button>
+    <button onclick="go(2)">Go to page 2</button>
+    <button onclick="history.back()">Back</button>
+    <button onclick="window.va('event', { name: 'test-click' })">Custom event</button>
+  </p>
+  <h2>What the check saw</h2>
+  <pre id="log"></pre>
+  <h2>Cookies and storage on this site</h2>
+  <pre id="storage"></pre>
+  <script>
+    function go(n) { history.pushState({}, "", "/va-test/page-" + n); }
+    function render() {
+      document.getElementById("state").textContent = consent ? "on" : "off";
+      document.getElementById("log").textContent = log.join("\n");
+      document.getElementById("storage").textContent =
+        "cookies: " + (document.cookie || "(none)") +
+        "\nlocalStorage: " + (Object.keys(localStorage).join(", ") || "(none)") +
+        "\nsessionStorage: " + (Object.keys(sessionStorage).join(", ") || "(none)");
+    }
+    render();
+  </script>
+</body>
+</html>
